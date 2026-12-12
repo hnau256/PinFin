@@ -48,7 +48,7 @@ import org.hnau.pinfin.projector.transaction.utils.PartDefaults
 import org.hnau.pinfin.projector.utils.Label
 
 
-class RecordsProjector(
+internal class RecordsProjector(
     scope: CoroutineScope,
     private val model: RecordsModel,
     private val dependencies: Dependencies,

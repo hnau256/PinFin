@@ -14,7 +14,7 @@ import org.hnau.pinfin.model.accountstack.AccountStackModel
 import org.hnau.pinfin.model.accountstack.fold
 import org.hnau.pinfin.projector.IconProjector
 
-class AccountStackProjector(
+internal class AccountStackProjector(
     private val scope: CoroutineScope,
     private val model: AccountStackModel,
     private val dependencies: Dependencies,
@@ -61,15 +61,19 @@ class AccountStackProjector(
                 model.fold(
                     ifInfo = { infoModel ->
                         PageProjector.info(
-                            scope = scope,
-                            model = infoModel,
-                            dependencies = dependencies.info(),
+                            AccountProjector(
+                                scope = scope,
+                                model = infoModel,
+                                dependencies = dependencies.info(),
+                            ),
                         )
                     },
                     ifIcon = { iconModel ->
                         PageProjector.icon(
-                            model = iconModel,
-                            dependencies = dependencies.icon(),
+                            IconProjector(
+                                model = iconModel,
+                                dependencies = dependencies.icon(),
+                            ),
                         )
                     },
                 )

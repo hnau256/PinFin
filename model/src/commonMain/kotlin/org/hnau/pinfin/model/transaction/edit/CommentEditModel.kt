@@ -28,7 +28,7 @@ import org.hnau.pinfin.model.utils.budget.repository.BudgetRepository
 import org.hnau.pinfin.model.utils.budget.state.BudgetState
 import org.hnau.pinfin.model.utils.resolveSuggests
 
-class CommentEditModel(
+class CommentEditModel internal constructor(
     scope: CoroutineScope,
     private val dependencies: Dependencies,
     private val skeleton: Skeleton,
@@ -37,7 +37,7 @@ class CommentEditModel(
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         val budgetRepository: BudgetRepository
     }

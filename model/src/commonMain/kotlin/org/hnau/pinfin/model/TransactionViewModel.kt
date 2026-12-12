@@ -27,7 +27,7 @@ import org.hnau.pinfin.model.utils.budget.repository.BudgetRepository
 import org.hnau.pinfin.model.utils.budget.state.AccountIdWithInfo
 import org.hnau.pinfin.model.utils.budget.state.CategoryIdWithInfo
 
-class TransactionViewModel(
+class TransactionViewModel internal constructor(
     scope: CoroutineScope,
     private val dependencies: Dependencies,
     private val skeleton: Skeleton,
@@ -35,7 +35,7 @@ class TransactionViewModel(
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         val budgetRepository: BudgetRepository
 

@@ -17,7 +17,7 @@ import org.hnau.pinfin.model.utils.analytics.AnalyticsConfig
  * Аналог старого `GraphConfigFlowModel`: на каждое изменение конфига пересоздаёт [PeriodsModel]
  * (см. docs/analytics-v2-plan.md, "2.6. Структура кода").
  */
-class PeriodsFlowModel(
+class PeriodsFlowModel internal constructor(
     scope: CoroutineScope,
     dependencies: Dependencies,
     skeleton: Skeleton,
@@ -27,7 +27,7 @@ class PeriodsFlowModel(
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         fun periods(): PeriodsModel.Dependencies
     }

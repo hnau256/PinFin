@@ -39,7 +39,7 @@ import org.hnau.pinfin.model.transaction.utils.remove
 import org.hnau.pinfin.model.utils.budget.repository.BudgetRepository
 import org.hnau.pinfin.model.utils.budget.state.CategoryIdWithInfo
 
-class TransactionRecordsEditModel(
+class TransactionRecordsEditModel internal constructor(
     scope: CoroutineScope,
     dependencies: Dependencies,
     private val skeleton: Skeleton,
@@ -47,7 +47,7 @@ class TransactionRecordsEditModel(
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         val budgetRepository: BudgetRepository
 

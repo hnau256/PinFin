@@ -42,7 +42,7 @@ import org.hnau.pinfin.projector.utils.Chip
 import org.hnau.pinfin.projector.utils.ChipInfo
 import kotlin.coroutines.EmptyCoroutineContext
 
-class ChooseOrCreateProjector<T>(
+internal class ChooseOrCreateProjector<T>(
     scope: CoroutineScope,
     title: String,
     model: ChooseOrCreateModel<T>,

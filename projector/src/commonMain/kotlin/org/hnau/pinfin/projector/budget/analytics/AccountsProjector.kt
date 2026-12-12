@@ -30,7 +30,7 @@ import org.hnau.pinfin.projector.utils.rememberEntityUiInfo
 import org.hnau.pinfin.projector.utils.formatter.AmountFormatter
 
 
-class AccountsProjector(
+internal class AccountsProjector(
     private val model: AccountsModel,
     private val dependencies: Dependencies,
 ) {

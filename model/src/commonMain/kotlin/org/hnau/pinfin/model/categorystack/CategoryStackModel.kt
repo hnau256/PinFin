@@ -27,7 +27,7 @@ import org.hnau.pinfin.model.IconModel
 import org.hnau.pinfin.model.utils.budget.state.CategoryInfo
 import org.hnau.pinfin.model.utils.icons.IconVariant
 
-class CategoryStackModel(
+class CategoryStackModel internal constructor(
     private val scope: CoroutineScope,
     private val skeleton: Skeleton,
     private val dependencies: Dependencies,
@@ -47,7 +47,7 @@ class CategoryStackModel(
     )
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         fun info(): CategoryModel.Dependencies
     }
@@ -112,29 +112,33 @@ class CategoryStackModel(
     ): CategoryStackElementModel = skeleton.fold(
         ifInfo = { infoSkeleton ->
             Element.info(
-                scope = modelScope,
-                skeleton = infoSkeleton,
-                dependencies = dependencies.info(),
-                onReady = onReady,
-                id = this@CategoryStackModel.skeleton.id,
-                info = this@CategoryStackModel.skeleton.info,
-                icon = this@CategoryStackModel.skeleton.icon,
-                chooseIcon = {
-                    this@CategoryStackModel.skeleton.stack.push(
-                        ElementSkeleton.icon()
-                    )
-                }
+                CategoryModel(
+                    scope = modelScope,
+                    skeleton = infoSkeleton,
+                    dependencies = dependencies.info(),
+                    onReady = onReady,
+                    id = this@CategoryStackModel.skeleton.id,
+                    info = this@CategoryStackModel.skeleton.info,
+                    icon = this@CategoryStackModel.skeleton.icon,
+                    chooseIcon = {
+                        this@CategoryStackModel.skeleton.stack.push(
+                            ElementSkeleton.icon()
+                        )
+                    }
+                ),
             )
         },
         ifIcon = { iconSkeleton ->
             Element.icon(
-                scope = modelScope,
-                skeleton = iconSkeleton,
-                selected = this@CategoryStackModel.skeleton.icon.value,
-                onSelect = { icon ->
-                    this@CategoryStackModel.skeleton.icon.value = icon
-                    this@CategoryStackModel.skeleton.stack.tryDropLast()
-                },
+                IconModel(
+                    scope = modelScope,
+                    skeleton = iconSkeleton,
+                    selected = this@CategoryStackModel.skeleton.icon.value,
+                    onSelect = { icon ->
+                        this@CategoryStackModel.skeleton.icon.value = icon
+                        this@CategoryStackModel.skeleton.stack.tryDropLast()
+                    },
+                ),
             )
         },
     )

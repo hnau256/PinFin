@@ -20,14 +20,14 @@ import org.hnau.pinfin.data.BudgetId
 import org.hnau.pinfin.model.utils.budget.ShareCode
 import org.hnau.pinfin.model.utils.budget.repository.BudgetRepository
 
-class BudgetManageShareModel(
+class BudgetManageShareModel internal constructor(
     scope: CoroutineScope,
     private val dependencies: Dependencies,
     skeleton: Skeleton,
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         val id: BudgetId
 

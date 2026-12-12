@@ -36,14 +36,14 @@ import org.hnau.upchain.sync.client.http.HttpSyncClient
 import kotlin.time.Clock
 import kotlin.time.Instant
 
-class BudgetSyncDelegate(
+class BudgetSyncDelegate internal constructor(
     scope: CoroutineScope,
     private val dependencies: Dependencies,
     private val skeleton: Skeleton,
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         val id: BudgetId
 

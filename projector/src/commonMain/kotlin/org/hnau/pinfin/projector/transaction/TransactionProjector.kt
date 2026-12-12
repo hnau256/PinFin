@@ -22,7 +22,7 @@ import org.hnau.pinfin.projector.transaction.delegates.PageProjector
 import org.hnau.pinfin.projector.transaction.delegates.TopBarActionsProjector
 import org.hnau.pinfin.projector.transaction.delegates.TypeProjector
 
-class TransactionProjector(
+internal class TransactionProjector(
     scope: CoroutineScope,
     model: TransactionModel,
     private val dependencies: Dependencies,

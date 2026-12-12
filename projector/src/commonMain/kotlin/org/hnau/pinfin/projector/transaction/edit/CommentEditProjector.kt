@@ -43,7 +43,7 @@ import org.hnau.pinfin.projector.utils.EntityContent
 import org.hnau.pinfin.projector.utils.EntityUiInfo
 import org.hnau.pinfin.projector.utils.Label
 
-class CommentEditProjector(
+internal class CommentEditProjector(
     private val model: CommentEditModel,
     private val dependencies: Dependencies,
 ) {

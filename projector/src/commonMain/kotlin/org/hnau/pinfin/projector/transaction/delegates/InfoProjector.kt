@@ -20,7 +20,7 @@ import org.hnau.pinfin.model.transaction.TransactionModel
 import org.hnau.pinfin.projector.transaction.pageable.CommentProjector
 import org.hnau.pinfin.projector.transaction.pageable.DateProjector
 
-class InfoProjector(
+internal class InfoProjector(
     private val model: TransactionModel,
     private val dependencies: Dependencies,
 ) {

@@ -53,7 +53,7 @@ import org.hnau.pinfin.projector.utils.formatter.AmountFormatter
  * docs/analytics-v2-plan.md, "2.6. Структура кода") - работает поверх [PeriodModel]/[PeriodResult]
  * вместо `GraphPageModel`/`AnalyticsPage`.
  */
-class PeriodProjector(
+internal class PeriodProjector(
     private val model: PeriodModel,
     private val dependencies: Dependencies,
 ) {

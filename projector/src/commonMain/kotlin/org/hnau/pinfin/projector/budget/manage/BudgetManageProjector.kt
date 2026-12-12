@@ -60,7 +60,7 @@ import org.hnau.pinfin.projector.Localization
 import org.hnau.pinfin.projector.utils.formatter.datetime.DateTimeFormatter
 
 
-class BudgetManageProjector(
+internal class BudgetManageProjector(
     private val scope: CoroutineScope,
     private val model: BudgetManageModel,
     private val dependencies: Dependencies,

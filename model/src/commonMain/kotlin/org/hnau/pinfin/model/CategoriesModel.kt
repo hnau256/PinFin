@@ -18,13 +18,13 @@ import org.hnau.pinfin.model.budgetstack.BudgetStackOpener
 import org.hnau.pinfin.model.utils.budget.repository.BudgetRepository
 import org.hnau.pinfin.model.utils.budget.state.CategoryIdWithInfo
 
-class CategoriesModel(
+class CategoriesModel internal constructor(
     scope: CoroutineScope,
     private val dependencies: Dependencies,
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         val budgetRepository: BudgetRepository
 

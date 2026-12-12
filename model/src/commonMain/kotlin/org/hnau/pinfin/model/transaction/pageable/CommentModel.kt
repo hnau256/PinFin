@@ -27,7 +27,7 @@ import org.hnau.pinfin.model.utils.budget.repository.BudgetRepository
 import org.hnau.pinfin.model.utils.budget.state.BudgetState
 import org.hnau.pinfin.model.utils.resolveSuggests
 
-class CommentModel(
+class CommentModel internal constructor(
     scope: CoroutineScope,
     private val dependencies: Dependencies,
     private val skeleton: Skeleton,
@@ -38,7 +38,7 @@ class CommentModel(
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         fun page(): Page.Dependencies
     }
@@ -64,7 +64,7 @@ class CommentModel(
         }
     }
 
-    class Page(
+    class Page internal constructor(
         scope: CoroutineScope,
         dependencies: Dependencies,
         val comment: MutableStateFlow<EditingString>,
@@ -73,7 +73,7 @@ class CommentModel(
     ) {
 
         @Pipe
-        interface Dependencies {
+        internal interface Dependencies {
 
             val budgetRepository: BudgetRepository
         }

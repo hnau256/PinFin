@@ -13,7 +13,7 @@ import org.hnau.pinfin.projector.utils.EntityContent
 import org.hnau.pinfin.projector.utils.ViewMode
 import org.hnau.pinfin.projector.utils.rememberEntityUiInfo
 
-class CategoryProjector(
+internal class CategoryProjector(
     private val model: CategoryModel,
     private val dependencies: Dependencies,
 ) {

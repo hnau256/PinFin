@@ -32,14 +32,14 @@ import org.hnau.commons.kotlin.coroutines.flow.state.mutable.toMutableStateFlowA
 import org.hnau.commons.kotlin.ifTrue
 import org.hnau.commons.kotlin.serialization.MutableStateFlowSerializer
 
-class BudgetMCPModel(
+class BudgetMCPModel internal constructor(
     private val scope: CoroutineScope,
     dependencies: Dependencies,
     private val skeleton: Skeleton,
 ) {
 
     @Pipe
-    interface Dependencies
+    internal interface Dependencies
 
     @Serializable
     data class Skeleton(

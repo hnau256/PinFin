@@ -23,14 +23,14 @@ import org.hnau.pinfin.model.budget.analytics.AnalyticsModel
 import org.hnau.pinfin.model.budget.manage.BudgetManageModel
 import org.hnau.pinfin.model.filter.FilterModel
 
-class BudgetModel(
+class BudgetModel internal constructor(
     private val scope: CoroutineScope,
     private val dependencies: Dependencies,
     private val skeleton: Skeleton,
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         fun transactions(): TransactionsModel.Dependencies
 
@@ -125,25 +125,31 @@ class BudgetModel(
                 getSkeleton().fold(
                     ifTransactions = { transactionsSkeleton ->
                         Page.transactions(
-                            scope = scope,
-                            skeleton = transactionsSkeleton,
-                            dependencies = dependencies.transactions(),
+                            TransactionsModel(
+                                scope = scope,
+                                skeleton = transactionsSkeleton,
+                                dependencies = dependencies.transactions(),
+                            ),
                         )
                     },
 
                     ifAnalytics = { analyticsSkeleton ->
                         Page.analytics(
-                            scope = scope,
-                            skeleton = analyticsSkeleton,
-                            dependencies = dependencies.analytics(),
+                            AnalyticsModel(
+                                scope = scope,
+                                skeleton = analyticsSkeleton,
+                                dependencies = dependencies.analytics(),
+                            ),
                         )
                     },
 
                     ifManage = { configSkeleton ->
                         Page.manage(
-                            scope = scope,
-                            skeleton = configSkeleton,
-                            dependencies = dependencies.manage(),
+                            BudgetManageModel(
+                                scope = scope,
+                                skeleton = configSkeleton,
+                                dependencies = dependencies.manage(),
+                            ),
                         )
                     },
                 ).also(tabsCache::add)

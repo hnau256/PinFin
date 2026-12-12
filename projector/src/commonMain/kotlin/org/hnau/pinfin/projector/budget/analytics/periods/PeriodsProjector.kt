@@ -47,7 +47,7 @@ import org.hnau.pinfin.projector.budget.analytics.periods.utils.summary
  * (см. docs/analytics-v2-plan.md, "2.6. Структура кода"): шапка с заголовком периода, стрелками
  * навигации и индикатором пересчёта, плюс содержимое текущего периода ([PeriodProjector]).
  */
-class PeriodsProjector(
+internal class PeriodsProjector(
     scope: CoroutineScope,
     private val model: PeriodsFlowModel,
     private val dependencies: Dependencies,

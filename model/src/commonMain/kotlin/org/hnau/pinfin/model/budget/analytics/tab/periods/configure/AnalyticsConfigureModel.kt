@@ -35,7 +35,7 @@ import org.hnau.pinfin.model.utils.analytics.AnalyticsConfig
  * только когда результат корректен и отличается от исходного конфига (порт валид-и-изменён
  * гейта из старого `GraphConfigureModel`).
  */
-class AnalyticsConfigureModel(
+class AnalyticsConfigureModel internal constructor(
     private val scope: CoroutineScope,
     dependencies: Dependencies,
     private val skeleton: Skeleton,
@@ -46,7 +46,7 @@ class AnalyticsConfigureModel(
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         fun accounts(): SelectAccountsModel.Dependencies
 

@@ -26,7 +26,7 @@ import org.hnau.pinfin.projector.Localization
 import org.hnau.pinfin.projector.transaction.edit.utils.TransactionSection
 import org.hnau.pinfin.projector.utils.title
 
-class TransactionTypeEditProjector(
+internal class TransactionTypeEditProjector(
     scope: CoroutineScope,
     private val model: TransactionTypeEditModel,
     private val dependencies: Dependencies,

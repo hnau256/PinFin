@@ -14,19 +14,19 @@ import org.hnau.pinfin.projector.utils.formatter.datetime.createDateTimeFormatte
 
 class RootProjector(
     private val scope: CoroutineScope,
-    dependencies: Dependencies,
+    inputs: RootProjectorDependenciesInputs,
     private val model: RootModel,
 ) {
 
-    @Pipe
-    interface Dependencies {
+    private val dependencies: Dependencies = inputs.toRootProjectorDependencies()
+
+    @Pipe(fromInputs = true)
+    internal interface Dependencies {
 
         fun loadBudgets(
             dateTimeFormatter: DateTimeFormatter,
             amountFormatter: AmountFormatter,
         ): LoadBudgetsProjector.Dependencies
-
-        companion object
     }
 
     /*private val bubblesHolder = SharedBubblesHolder(

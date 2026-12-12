@@ -14,7 +14,7 @@ import org.hnau.commons.kotlin.foldNullable
 import org.hnau.pinfin.model.transaction.TransactionModel
 import org.hnau.pinfin.projector.Localization
 
-class DialogsProjector(
+internal class DialogsProjector(
     private val model: TransactionModel,
     private val dependencies: Dependencies,
 ) {

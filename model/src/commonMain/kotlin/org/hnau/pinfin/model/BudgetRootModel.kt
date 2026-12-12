@@ -6,14 +6,14 @@ import org.hnau.commons.app.model.goback.GoBackHandler
 import org.hnau.commons.gen.pipe.annotations.Pipe
 import org.hnau.pinfin.model.budgetstack.BudgetStackModel
 
-class BudgetRootModel(
+class BudgetRootModel internal constructor(
     scope: CoroutineScope,
     skeleton: Skeleton,
     dependencies: Dependencies,
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         fun sync(): BudgetSyncDelegate.Dependencies
 

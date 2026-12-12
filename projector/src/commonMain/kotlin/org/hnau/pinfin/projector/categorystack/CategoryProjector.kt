@@ -34,7 +34,7 @@ import org.hnau.pinfin.projector.utils.HueSlider
 import org.hnau.pinfin.projector.utils.image
 
 
-class CategoryProjector(
+internal class CategoryProjector(
     scope: CoroutineScope,
     private val model: CategoryModel,
     private val dependencies: Dependencies,

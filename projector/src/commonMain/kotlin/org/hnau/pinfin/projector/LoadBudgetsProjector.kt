@@ -17,7 +17,7 @@ import org.hnau.commons.kotlin.map
 import org.hnau.pinfin.model.LoadBudgetsModel
 import org.hnau.pinfin.projector.manage.ManageProjector
 
-class LoadBudgetsProjector(
+internal class LoadBudgetsProjector(
     scope: CoroutineScope,
     model: LoadBudgetsModel,
     dependencies: Dependencies,

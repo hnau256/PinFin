@@ -21,7 +21,7 @@ import org.hnau.pinfin.projector.Localization
 import org.hnau.pinfin.projector.transaction.edit.utils.TransactionSection
 import org.hnau.pinfin.projector.utils.formatter.AmountFormatter
 
-class AmountEditProjector(
+internal class AmountEditProjector(
     private val model: AmountEditModel,
     private val dependencies: Dependencies,
 ) {

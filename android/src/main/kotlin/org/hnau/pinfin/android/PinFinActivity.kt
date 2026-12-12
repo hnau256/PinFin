@@ -6,10 +6,9 @@ import org.hnau.commons.app.model.file.File
 import org.hnau.commons.app.model.utils.ClipboardAccessor
 import org.hnau.commons.app.model.utils.createForAndroid
 import org.hnau.commons.app.projector.app.RootProjectorFactory
-import org.hnau.pinfin.app.PinFinAppDependencies
+import org.hnau.pinfin.app.PinFinAppDependenciesInputs
 import org.hnau.pinfin.app.PinFinRootProjectorFactory
 import org.hnau.pinfin.app.createPinFinRootModelFactory
-import org.hnau.pinfin.app.impl
 import org.hnau.pinfin.model.RootModel
 import org.hnau.pinfin.projector.RootProjector
 import org.hnau.commons.app.projector.app.AppActivity
@@ -18,7 +17,7 @@ class PinFinActivity : AppActivity<RootModel.Skeleton, RootModel, RootProjector>
 
     override fun createRootModelFactory(): RootModelFactory<RootModel.Skeleton, RootModel> =
         createPinFinRootModelFactory(
-            dependencies = PinFinAppDependencies.impl(
+            inputs = PinFinAppDependenciesInputs(
                 clipboardAccessor = ClipboardAccessor.createForAndroid(
                     context = applicationContext,
                 ),

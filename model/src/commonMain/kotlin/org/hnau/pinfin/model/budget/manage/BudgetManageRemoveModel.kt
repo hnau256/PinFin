@@ -20,14 +20,14 @@ import org.hnau.commons.kotlin.coroutines.flow.state.mutable.toMutableStateFlowA
 import org.hnau.commons.kotlin.serialization.MutableStateFlowSerializer
 import org.hnau.pinfin.model.utils.budget.repository.BudgetRepository
 
-class BudgetManageRemoveModel(
+class BudgetManageRemoveModel internal constructor(
     scope: CoroutineScope,
     private val skeleton: Skeleton,
     dependencies: Dependencies,
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
 
         val repository: BudgetRepository

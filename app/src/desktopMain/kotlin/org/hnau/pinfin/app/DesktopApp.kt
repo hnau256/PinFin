@@ -16,7 +16,7 @@ fun main() {
         windowWidth = 512.dp,
         windowHeight = 800.dp,
         rootModelFactory = createPinFinRootModelFactory(
-            dependencies = PinFinAppDependencies.impl(
+            inputs = PinFinAppDependenciesInputs(
                 clipboardAccessor = ClipboardAccessor.createForJvm(),
             ),
             appFilesDir = File(Path("")),

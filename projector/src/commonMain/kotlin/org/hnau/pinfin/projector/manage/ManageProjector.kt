@@ -19,7 +19,7 @@ import org.hnau.pinfin.projector.BudgetRootProjector
 import org.hnau.pinfin.projector.CreateBudgetProjector
 import org.hnau.pinfin.projector.IconProjector
 
-class ManageProjector(
+internal class ManageProjector(
     scope: CoroutineScope,
     model: ManageModel,
     dependencies: Dependencies,
@@ -65,16 +65,20 @@ class ManageProjector(
             state.fold(
                 ifCreateBudget = { createBudgetModel ->
                     StateProjector.createBudget(
-                        scope = scope,
-                        dependencies = dependencies.createBudget(),
-                        model = createBudgetModel,
+                        CreateBudgetProjector(
+                            scope = scope,
+                            dependencies = dependencies.createBudget(),
+                            model = createBudgetModel,
+                        ),
                     )
                 },
                 ifBudget = { budgetModel ->
                     StateProjector.budget(
-                        scope = scope,
-                        dependencies = dependencies.budget(),
-                        model = budgetModel,
+                        BudgetRootProjector(
+                            scope = scope,
+                            dependencies = dependencies.budget(),
+                            model = budgetModel,
+                        ),
                     )
                 },
             )

@@ -39,7 +39,7 @@ import org.hnau.pinfin.projector.filter.SelectCategoriesProjector
  * `FilterProjector`). FAB "Сохранить" активен только когда конфиг корректен
  * и отличается от исходного (см. [AnalyticsConfigureModel.save]).
  */
-class AnalyticsConfigureProjector(
+internal class AnalyticsConfigureProjector(
     scope: CoroutineScope,
     private val model: AnalyticsConfigureModel,
     dependencies: Dependencies,

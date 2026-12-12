@@ -19,14 +19,14 @@ import org.hnau.commons.kotlin.toAccessor
 import org.hnau.pinfin.model.manage.ManageModel
 import org.hnau.pinfin.model.utils.budget.storage.BudgetsStorage
 
-class LoadBudgetsModel(
+class LoadBudgetsModel internal constructor(
     private val scope: CoroutineScope,
     dependencies: Dependencies,
     skeleton: Skeleton,
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         val preferencesFactory: Preferences.Factory
 

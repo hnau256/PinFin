@@ -35,7 +35,7 @@ import org.hnau.pinfin.projector.Localization
 import org.hnau.pinfin.projector.utils.HueSlider
 import org.hnau.pinfin.projector.utils.image
 
-class AccountProjector(
+internal class AccountProjector(
     scope: CoroutineScope,
     private val model: AccountModel,
     private val dependencies: Dependencies,

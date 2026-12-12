@@ -33,7 +33,7 @@ import org.hnau.pinfin.projector.utils.Label
 import org.hnau.pinfin.projector.utils.UIConstants
 import org.hnau.pinfin.projector.utils.formatter.AmountFormatter
 
-class AmountProjector(
+internal class AmountProjector(
     private val model: AmountModel,
     private val dependencies: Dependencies,
 ) {

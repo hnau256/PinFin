@@ -19,7 +19,7 @@ import org.hnau.commons.kotlin.ifTrue
 import org.hnau.pinfin.model.BudgetSwitchModel
 import org.hnau.pinfin.model.fold
 
-class BudgetSwitchProjector(
+internal class BudgetSwitchProjector(
     private val model: BudgetSwitchModel,
     private val dependencies: Dependencies,
 ) {

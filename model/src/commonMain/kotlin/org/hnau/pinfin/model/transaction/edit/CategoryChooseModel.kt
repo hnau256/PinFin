@@ -43,7 +43,7 @@ class CategoryChooseModel(
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         val budgetRepository: BudgetRepository
     }
@@ -70,10 +70,10 @@ class CategoryChooseModel(
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    class Delegate(
+    class Delegate internal constructor(
         val scope: CoroutineScope,
         val skeleton: Skeleton,
-        val dependencies: Dependencies,
+        internal val dependencies: Dependencies,
         comment: StateFlow<Comment>,
     ) {
 

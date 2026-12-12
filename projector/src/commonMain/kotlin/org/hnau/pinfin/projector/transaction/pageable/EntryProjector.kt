@@ -32,7 +32,7 @@ import org.hnau.pinfin.projector.utils.ArrowDirection
 import org.hnau.pinfin.projector.utils.ArrowIcon
 import org.hnau.pinfin.projector.utils.formatter.AmountFormatter
 
-class EntryProjector(
+internal class EntryProjector(
     scope: CoroutineScope,
     private val model: EntryModel,
     private val dependencies: Dependencies,

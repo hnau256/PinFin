@@ -30,7 +30,7 @@ import org.hnau.pinfin.model.transaction.edit.utils.EditNavigateContext
 import org.hnau.pinfin.model.utils.budget.state.AccountIdWithInfo
 import org.hnau.pinfin.model.utils.budget.state.CategoryIdWithInfo
 
-class TransactionTypeEditModel(
+class TransactionTypeEditModel internal constructor(
     scope: CoroutineScope,
     dependencies: Dependencies,
     private val skeleton: Skeleton,
@@ -38,7 +38,7 @@ class TransactionTypeEditModel(
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         fun entry(): TransactionEntryEditModel.Dependencies
 
@@ -133,18 +133,22 @@ class TransactionTypeEditModel(
             type.fold(
                 ifEntry = { entrySkeleton ->
                     Type.entry(
-                        scope = scope,
-                        skeleton = entrySkeleton,
-                        dependencies = dependencies.entry(),
-                        navigateContext = navigateContext,
+                        TransactionEntryEditModel(
+                            scope = scope,
+                            skeleton = entrySkeleton,
+                            dependencies = dependencies.entry(),
+                            navigateContext = navigateContext,
+                        ),
                     )
                 },
                 ifTransfer = { transferSkeleton ->
                     Type.transfer(
-                        scope = scope,
-                        skeleton = transferSkeleton,
-                        dependencies = dependencies.transfer(),
-                        navigateContext = navigateContext,
+                        TransactionTransferEditModel(
+                            scope = scope,
+                            skeleton = transferSkeleton,
+                            dependencies = dependencies.transfer(),
+                            navigateContext = navigateContext,
+                        ),
                     )
                 }
             )

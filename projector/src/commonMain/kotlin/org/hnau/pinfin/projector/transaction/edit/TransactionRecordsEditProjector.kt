@@ -20,7 +20,7 @@ import org.hnau.pinfin.projector.transaction.edit.utils.TransactionSection
 import org.hnau.pinfin.projector.utils.AmountContent
 import org.hnau.pinfin.projector.utils.formatter.AmountFormatter
 
-class TransactionRecordsEditProjector(
+internal class TransactionRecordsEditProjector(
     scope: CoroutineScope,
     private val model: TransactionRecordsEditModel,
     private val dependencies: Dependencies,

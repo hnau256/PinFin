@@ -32,7 +32,7 @@ import org.hnau.pinfin.projector.Localization
 import org.hnau.pinfin.projector.budget.analytics.periods.PeriodsAnalyticsProjector
 
 @OptIn(ExperimentalMaterial3Api::class)
-class AnalyticsProjector(
+internal class AnalyticsProjector(
     scope: CoroutineScope,
     private val model: AnalyticsModel,
     private val dependencies: Dependencies,
@@ -77,13 +77,17 @@ class AnalyticsProjector(
 
     private val tabs: AnalyticsTabValues<AnalyticsTabProjector> = AnalyticsTabValues(
         accounts = TabProjector.accounts(
-            model = model.accounts,
-            dependencies = dependencies.accounts(),
+            AccountsProjector(
+                model = model.accounts,
+                dependencies = dependencies.accounts(),
+            )
         ),
         graph = TabProjector.graph(
-            scope = scope,
-            model = model.periods,
-            dependencies = dependencies.graph(),
+            PeriodsAnalyticsProjector(
+                scope = scope,
+                model = model.periods,
+                dependencies = dependencies.graph(),
+            ),
         )
     )
 

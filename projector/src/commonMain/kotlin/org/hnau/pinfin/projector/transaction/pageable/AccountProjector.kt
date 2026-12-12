@@ -14,7 +14,7 @@ import org.hnau.pinfin.projector.utils.EntityContent
 import org.hnau.pinfin.projector.utils.ViewMode
 import org.hnau.pinfin.projector.utils.rememberEntityUiInfo
 
-class AccountProjector(
+internal class AccountProjector(
     private val model: AccountModel,
     private val dependencies: Dependencies,
 ) {

@@ -19,7 +19,7 @@ import org.hnau.pinfin.projector.utils.Label
  * Число + единица - "Свой" период, а также подпериод "Среднего" (docs/analytics-v2-plan.md,
  * "2.6", `DurationModel`). Одна единица за раз (см. "Решения автора", п. 7).
  */
-class DurationProjector(
+internal class DurationProjector(
     private val model: DurationModel,
     private val dependencies: Dependencies,
 ) {

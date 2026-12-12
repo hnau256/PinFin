@@ -22,7 +22,7 @@ import org.hnau.pinfin.projector.budget.analytics.periods.configure.AnalyticsCon
  * переключает между просмотром ([PeriodsProjector]) и заглушкой настроек
  * ([AnalyticsConfigureProjector] - полноценный экран появится в фазе 3).
  */
-class PeriodsAnalyticsProjector(
+internal class PeriodsAnalyticsProjector(
     scope: CoroutineScope,
     model: PeriodsAnalyticsModel,
     dependencies: Dependencies,
@@ -66,16 +66,20 @@ class PeriodsAnalyticsProjector(
             state.fold(
                 ifConfigured = { model ->
                     State.configured(
-                        scope = scope,
-                        model = model,
-                        dependencies = dependencies.configured(),
+                        PeriodsProjector(
+                            scope = scope,
+                            model = model,
+                            dependencies = dependencies.configured(),
+                        ),
                     )
                 },
                 ifConfigure = { configureModel ->
                     State.configure(
-                        scope = scope,
-                        model = configureModel,
-                        dependencies = dependencies.configure(),
+                        AnalyticsConfigureProjector(
+                            scope = scope,
+                            model = configureModel,
+                            dependencies = dependencies.configure(),
+                        ),
                     )
                 },
             )

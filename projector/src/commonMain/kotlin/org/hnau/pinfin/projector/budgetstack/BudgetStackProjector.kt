@@ -23,7 +23,7 @@ import org.hnau.pinfin.projector.budget.transactions.TransactionsProjector
 import org.hnau.pinfin.projector.categorystack.CategoryStackProjector
 import org.hnau.pinfin.projector.transaction.edit.TransactionEditProjector
 
-class BudgetStackProjector(
+internal class BudgetStackProjector(
     private val scope: CoroutineScope,
     private val model: BudgetStackModel,
     private val dependencies: Dependencies,
@@ -118,70 +118,90 @@ class BudgetStackProjector(
                 model.fold(
                     ifBudget = { budgetModel ->
                         Element.budget(
-                            scope = scope,
-                            model = budgetModel,
-                            dependencies = dependencies.budget(),
+                            BudgetProjector(
+                                scope = scope,
+                                model = budgetModel,
+                                dependencies = dependencies.budget(),
+                            ),
                         )
                     },
                     ifTransactionView = { transactionModel ->
                         Element.transactionView(
-                            scope = scope,
-                            model = transactionModel,
-                            dependencies = dependencies.transactionView(),
+                            TransactionViewProjector(
+                                scope = scope,
+                                model = transactionModel,
+                                dependencies = dependencies.transactionView(),
+                            ),
                         )
                     },
                     ifTransactionEdit = { transactionModel ->
                         Element.transactionEdit(
-                            scope = scope,
-                            model = transactionModel,
-                            dependencies = dependencies.transactionEdit(),
+                            TransactionEditProjector(
+                                scope = scope,
+                                model = transactionModel,
+                                dependencies = dependencies.transactionEdit(),
+                            ),
                         )
                     },
                     ifTransactions = { transactionsModel ->
                         Element.transactions(
-                            scope = scope,
-                            model = transactionsModel,
-                            dependencies = dependencies.transactions(),
+                            TransactionsProjector(
+                                scope = scope,
+                                model = transactionsModel,
+                                dependencies = dependencies.transactions(),
+                            ),
                         )
                     },
                     ifAccount = { accountModel ->
                         Element.account(
-                            scope = scope,
-                            model = accountModel,
-                            dependencies = dependencies.account(),
+                            AccountStackProjector(
+                                scope = scope,
+                                model = accountModel,
+                                dependencies = dependencies.account(),
+                            ),
                         )
                     },
                     ifCategories = { categoriesModel ->
                         Element.categories(
-                            model = categoriesModel,
-                            dependencies = dependencies.categories(),
+                            CategoriesProjector(
+                                model = categoriesModel,
+                                dependencies = dependencies.categories(),
+                            ),
                         )
                     },
                     ifCategory = { categoryModel ->
                         Element.category(
-                            scope = scope,
-                            model = categoryModel,
-                            dependencies = dependencies.category(),
+                            CategoryStackProjector(
+                                scope = scope,
+                                model = categoryModel,
+                                dependencies = dependencies.category(),
+                            ),
                         )
                     },
                     ifSettings = { settingsModel ->
                         Element.settings(
-                            scope = scope,
-                            model = settingsModel,
-                            dependencies = dependencies.settings(),
+                            BudgetSettingsProjector(
+                                scope = scope,
+                                model = settingsModel,
+                                dependencies = dependencies.settings(),
+                            ),
                         )
                     },
                     ifCreate = { createModel ->
                         Element.create(
-                            scope = scope,
-                            model = createModel,
-                            dependencies = dependencies.create(),
+                            CreateBudgetProjector(
+                                scope = scope,
+                                model = createModel,
+                                dependencies = dependencies.create(),
+                            ),
                         )
                     },
                     ifSwitch = { switchModel ->
                         Element.switch(
-                            model = switchModel,
-                            dependencies = dependencies.switch(),
+                            BudgetSwitchProjector(
+                                model = switchModel,
+                                dependencies = dependencies.switch(),
+                            ),
                         )
                     }
                 )

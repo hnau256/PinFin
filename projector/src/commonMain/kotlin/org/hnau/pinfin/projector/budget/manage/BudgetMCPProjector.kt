@@ -17,7 +17,7 @@ import org.hnau.commons.kotlin.coroutines.instant
 import org.hnau.pinfin.model.budget.manage.BudgetMCPModel
 import org.hnau.pinfin.projector.Localization
 
-class BudgetMCPProjector(
+internal class BudgetMCPProjector(
     private val model: BudgetMCPModel,
     private val dependencies: Dependencies,
 ) {

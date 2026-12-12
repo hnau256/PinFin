@@ -28,7 +28,7 @@ import org.hnau.pinfin.projector.transaction.pageable.EntryProjector
 import org.hnau.pinfin.projector.transaction.pageable.TransferProjector
 import org.hnau.pinfin.projector.utils.title
 
-class TypeProjector(
+internal class TypeProjector(
     scope: CoroutineScope,
     private val model: TransactionModel,
     private val dependencies: Dependencies,

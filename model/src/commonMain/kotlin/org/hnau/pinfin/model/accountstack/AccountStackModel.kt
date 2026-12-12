@@ -27,7 +27,7 @@ import org.hnau.pinfin.model.IconModel
 import org.hnau.pinfin.model.utils.budget.state.AccountInfo
 import org.hnau.pinfin.model.utils.icons.IconVariant
 
-class AccountStackModel(
+class AccountStackModel internal constructor(
     private val scope: CoroutineScope,
     private val skeleton: Skeleton,
     private val dependencies: Dependencies,
@@ -47,7 +47,7 @@ class AccountStackModel(
     )
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         fun info(): AccountModel.Dependencies
     }
@@ -112,29 +112,33 @@ class AccountStackModel(
     ): AccountStackElementModel = skeleton.fold(
         ifInfo = { infoSkeleton ->
             Element.info(
-                scope = modelScope,
-                skeleton = infoSkeleton,
-                dependencies = dependencies.info(),
-                onReady = onReady,
-                id = this@AccountStackModel.skeleton.id,
-                info = this@AccountStackModel.skeleton.info,
-                icon = this@AccountStackModel.skeleton.icon,
-                chooseIcon = {
-                    this@AccountStackModel.skeleton.stack.push(
-                        ElementSkeleton.icon()
-                    )
-                }
+                AccountModel(
+                    scope = modelScope,
+                    skeleton = infoSkeleton,
+                    dependencies = dependencies.info(),
+                    onReady = onReady,
+                    id = this@AccountStackModel.skeleton.id,
+                    info = this@AccountStackModel.skeleton.info,
+                    icon = this@AccountStackModel.skeleton.icon,
+                    chooseIcon = {
+                        this@AccountStackModel.skeleton.stack.push(
+                            ElementSkeleton.icon()
+                        )
+                    }
+                ),
             )
         },
         ifIcon = { iconSkeleton ->
             Element.icon(
-                scope = modelScope,
-                skeleton = iconSkeleton,
-                selected = this@AccountStackModel.skeleton.icon.value,
-                onSelect = { icon ->
-                    this@AccountStackModel.skeleton.icon.value = icon
-                    this@AccountStackModel.skeleton.stack.tryDropLast()
-                },
+                IconModel(
+                    scope = modelScope,
+                    skeleton = iconSkeleton,
+                    selected = this@AccountStackModel.skeleton.icon.value,
+                    onSelect = { icon ->
+                        this@AccountStackModel.skeleton.icon.value = icon
+                        this@AccountStackModel.skeleton.stack.tryDropLast()
+                    },
+                ),
             )
         },
     )

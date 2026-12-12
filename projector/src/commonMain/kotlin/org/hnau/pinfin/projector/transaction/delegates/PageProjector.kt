@@ -19,7 +19,7 @@ import org.hnau.pinfin.model.transaction.fold
 import org.hnau.pinfin.projector.transaction.pageable.CommentProjector
 import org.hnau.pinfin.projector.transaction.pageable.DateProjector
 
-class PageProjector(
+internal class PageProjector(
     scope: CoroutineScope,
     model: TransactionModel,
     dependencies: Dependencies,

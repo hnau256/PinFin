@@ -42,7 +42,7 @@ import org.hnau.pinfin.model.transaction.utils.RecordId
 import org.hnau.pinfin.model.transaction.utils.remove
 import org.hnau.pinfin.model.utils.budget.state.CategoryIdWithInfo
 
-class RecordsModel(
+class RecordsModel internal constructor(
     scope: CoroutineScope,
     private val dependencies: Dependencies,
     private val skeleton: Skeleton,
@@ -52,7 +52,7 @@ class RecordsModel(
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         fun record(): RecordModel.Dependencies
     }

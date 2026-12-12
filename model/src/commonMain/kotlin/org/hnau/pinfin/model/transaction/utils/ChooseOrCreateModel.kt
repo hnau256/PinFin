@@ -27,7 +27,7 @@ import org.hnau.commons.kotlin.serialization.MutableStateFlowSerializer
 import org.hnau.pinfin.model.utils.budget.repository.BudgetRepository
 import org.hnau.pinfin.model.utils.budget.state.BudgetState
 
-class ChooseOrCreateModel<T>(
+class ChooseOrCreateModel<T> internal constructor(
     scope: CoroutineScope,
     dependencies: Dependencies,
     comparator: Comparator<T>,
@@ -42,7 +42,7 @@ class ChooseOrCreateModel<T>(
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         val budgetRepository: BudgetRepository
     }

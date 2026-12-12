@@ -18,13 +18,13 @@ import org.hnau.pinfin.model.utils.budget.state.AccountInfo
 import org.hnau.pinfin.model.utils.budget.state.CategoryIdWithInfo
 import org.hnau.pinfin.model.utils.budget.state.CategoryInfo
 
-class BudgetStackOpenerImpl(
+class BudgetStackOpenerImpl internal constructor(
     private val stack: MutableStateFlow<NonEmptyStack<BudgetStackElementSkeleton>>,
     private val dependencies: Dependencies,
 ) : BudgetStackOpener {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         val budgetRepository: BudgetRepository
     }

@@ -23,7 +23,7 @@ import org.hnau.pinfin.projector.transaction.utils.ChooseOrCreateProjector
 import org.hnau.pinfin.projector.utils.ArrowDirection
 import org.hnau.pinfin.projector.utils.ArrowIcon
 
-class TransferProjector(
+internal class TransferProjector(
     model: TransferModel,
     dependencies: Dependencies,
 ) {

@@ -18,14 +18,14 @@ import org.hnau.pinfin.model.utils.budget.state.toOptimizedUpdates
 import org.hnau.pinfin.model.utils.budget.storage.BudgetsStorage
 import org.hnau.pinfin.model.utils.budget.storage.createNewBudgetIfNotExistsAndGet
 
-class BudgetManageModel(
+class BudgetManageModel internal constructor(
     private val scope: CoroutineScope,
     private val dependencies: Dependencies,
     private val skeleton: Skeleton,
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         val id: BudgetId
 

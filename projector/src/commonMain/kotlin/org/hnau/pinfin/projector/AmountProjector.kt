@@ -20,7 +20,7 @@ import org.hnau.pinfin.model.AmountModel
 import org.hnau.pinfin.projector.utils.formatter.AmountFormatter
 
 
-class AmountProjector(
+internal class AmountProjector(
     private val model: AmountModel,
     private val dependencies: Dependencies,
 ) {

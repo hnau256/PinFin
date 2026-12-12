@@ -41,7 +41,7 @@ import kotlin.time.Instant
  * Контрол якоря начала периода - четыре режима по таблице докстринга [AnchorModel]
  * (docs/analytics-v2-plan.md, "2.2"): день месяца / месяц+день / день недели / календарь.
  */
-class AnchorProjector(
+internal class AnchorProjector(
     private val model: AnchorModel,
     private val dependencies: Dependencies,
 ) {

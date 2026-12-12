@@ -20,7 +20,7 @@ import org.hnau.pinfin.model.budget.analytics.tab.periods.configure.period.NonNe
  * Порт `graph.configure.period.NonNegativeCountProjector` для [NonNegativeCountModel]
  * из пакета `periods` (см. docs/analytics-v2-plan.md, "2.6").
  */
-class NonNegativeCountProjector(
+internal class NonNegativeCountProjector(
     private val model: NonNegativeCountModel,
     private val title: @Composable () -> String,
 ) {

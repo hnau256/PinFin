@@ -11,7 +11,9 @@ import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import kotlinx.coroutines.CoroutineScope
 import org.hnau.commons.app.projector.fractal.SButton
@@ -36,7 +38,7 @@ import org.hnau.commons.gen.pipe.annotations.Pipe
 import org.hnau.pinfin.model.BudgetSettingsModel
 import org.hnau.pinfin.model.utils.budget.state.BudgetInfo
 
-class BudgetSettingsProjector(
+internal class BudgetSettingsProjector(
     private val scope: CoroutineScope,
     private val model: BudgetSettingsModel,
     private val dependencies: Dependencies,
@@ -52,8 +54,11 @@ class BudgetSettingsProjector(
     private val mainTitle: InputProjector = model
         .mainTitle
         .toInputProjectorPrototype(
-            keyboardType = KeyboardType.Text,
-            imeAction = ImeAction.Next,
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Text,
+                imeAction = ImeAction.Next,
+                capitalization = KeyboardCapitalization.Sentences,
+            ),
         )
         .createInputProjector(
             scope = scope,
@@ -66,8 +71,10 @@ class BudgetSettingsProjector(
     private val mainMantissaLength: InputProjector = model
         .mainMantissaLength
         .toInputProjectorPrototype(
-            keyboardType = KeyboardType.Number,
-            imeAction = ImeAction.Next,
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Number,
+                imeAction = ImeAction.Next,
+            ),
         )
         .createInputProjector(
             scope = scope,
@@ -93,8 +100,10 @@ class BudgetSettingsProjector(
     private val syncHost: InputProjector = model
         .syncHost
         .toInputProjectorPrototype(
-            keyboardType = KeyboardType.Uri,
-            imeAction = ImeAction.Done,
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Uri,
+                imeAction = ImeAction.Done,
+            ),
         )
         .createInputProjector(
             scope = scope,

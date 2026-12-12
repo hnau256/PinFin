@@ -9,6 +9,7 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import kotlinx.coroutines.CoroutineScope
@@ -29,7 +30,7 @@ import org.hnau.commons.app.projector.utils.TitleOrIcon
 import org.hnau.commons.gen.pipe.annotations.Pipe
 import org.hnau.pinfin.model.CreateBudgetModel
 
-class CreateBudgetProjector(
+internal class CreateBudgetProjector(
     private val scope: CoroutineScope,
     private val model: CreateBudgetModel,
     private val dependencies: Dependencies,
@@ -46,8 +47,10 @@ class CreateBudgetProjector(
     private val shareCode: InputProjector = model
         .shareCode
         .toInputProjectorPrototype(
-            keyboardType = KeyboardType.Ascii,
-            imeAction = ImeAction.Done,
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Ascii,
+                imeAction = ImeAction.Done,
+            ),
         )
         .createInputProjector(
             scope = scope,

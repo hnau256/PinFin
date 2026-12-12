@@ -52,7 +52,7 @@ import org.hnau.pinfin.projector.utils.UIConstants
 import org.hnau.pinfin.projector.utils.rememberEntityUiInfo
 import org.hnau.pinfin.projector.utils.formatter.AmountFormatter
 
-class RecordProjector(
+internal class RecordProjector(
     private val model: RecordModel,
     private val dependencies: Dependencies,
 ) {

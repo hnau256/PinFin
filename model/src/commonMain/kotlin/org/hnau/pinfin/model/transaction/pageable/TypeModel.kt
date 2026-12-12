@@ -27,7 +27,7 @@ import org.hnau.pinfin.data.foldRaw
 import org.hnau.pinfin.model.utils.budget.state.AccountIdWithInfo
 import org.hnau.pinfin.model.utils.budget.state.CategoryIdWithInfo
 
-class TypeModel(
+class TypeModel internal constructor(
     scope: CoroutineScope,
     private val dependencies: Dependencies,
     private val skeleton: Skeleton,
@@ -37,7 +37,7 @@ class TypeModel(
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         fun entry(): EntryModel.Dependencies
 

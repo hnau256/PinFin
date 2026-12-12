@@ -30,7 +30,7 @@ import org.hnau.pinfin.model.utils.budget.state.AccountInfo
 import org.hnau.pinfin.model.utils.icons.IconVariant
 import org.hnau.pinfin.model.utils.icons.icon
 
-class AccountModel(
+class AccountModel internal constructor(
     scope: CoroutineScope,
     private val id: AccountId,
     private val info: AccountInfo,
@@ -42,7 +42,7 @@ class AccountModel(
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         val budgetRepository: BudgetRepository
     }

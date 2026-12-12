@@ -17,7 +17,7 @@ import org.hnau.pinfin.projector.Localization
 import org.hnau.pinfin.projector.utils.Label
 
 /** Выбор группировки: категории / счета / только итог (docs/analytics-v2-plan.md, "2.3", "2.6"). */
-class GroupByConfigProjector(
+internal class GroupByConfigProjector(
     private val model: GroupByConfigModel,
     private val dependencies: Dependencies,
 ) {

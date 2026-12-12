@@ -37,7 +37,7 @@ import org.hnau.pinfin.projector.utils.formatter.AmountFormatter
 import org.hnau.pinfin.projector.utils.formatter.datetime.DateTimeFormatter
 import kotlin.uuid.ExperimentalUuidApi
 
-class TransactionsProjector(
+internal class TransactionsProjector(
     scope: CoroutineScope,
     private val model: TransactionsModel,
     private val dependencies: Dependencies,

@@ -15,13 +15,13 @@ import org.hnau.pinfin.data.BudgetId
 import org.hnau.pinfin.model.manage.BudgetOpener
 import org.hnau.pinfin.model.utils.budget.storage.BudgetsStorage
 
-class BudgetSwitchModel(
+class BudgetSwitchModel internal constructor(
     scope: CoroutineScope,
     dependencies: Dependencies,
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         val id: BudgetId
 

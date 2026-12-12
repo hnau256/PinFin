@@ -18,7 +18,7 @@ import org.hnau.pinfin.data.expression.AmountExpression
 import org.hnau.pinfin.model.utils.budget.repository.BudgetRepository
 import org.hnau.pinfin.model.AmountModel as CommonAmountModel
 
-class AmountModel(
+class AmountModel internal constructor(
     scope: CoroutineScope,
     dependencies: Dependencies,
     private val skeleton: Skeleton,
@@ -28,7 +28,7 @@ class AmountModel(
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         val budgetRepository: BudgetRepository
 

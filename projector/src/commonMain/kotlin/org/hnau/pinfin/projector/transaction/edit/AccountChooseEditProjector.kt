@@ -13,7 +13,7 @@ import org.hnau.pinfin.projector.transaction.edit.utils.chooseorcreate.ChooseOrC
 import org.hnau.pinfin.projector.transaction.edit.utils.chooseorcreate.ChooseOrCreateProjector
 import org.hnau.pinfin.projector.utils.chipInfo
 
-class AccountChooseEditProjector(
+internal class AccountChooseEditProjector(
     scope: CoroutineScope,
     private val model: AccountChooseModel,
     private val dependencies: Dependencies,

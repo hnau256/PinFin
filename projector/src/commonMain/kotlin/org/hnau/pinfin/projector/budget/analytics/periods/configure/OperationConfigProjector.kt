@@ -31,7 +31,7 @@ import org.hnau.pinfin.projector.Localization
 import org.hnau.pinfin.projector.budget.analytics.periods.configure.period.DurationProjector
 
 /** Сумма / среднее (docs/analytics-v2-plan.md, "2.3", "2.6") - порт `ConfigOperationProjector`. */
-class OperationConfigProjector(
+internal class OperationConfigProjector(
     scope: CoroutineScope,
     private val model: OperationConfigModel,
     private val dependencies: Dependencies,

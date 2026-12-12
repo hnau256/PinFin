@@ -35,14 +35,14 @@ import org.hnau.pinfin.model.IconModel
 import org.hnau.pinfin.model.utils.budget.repository.BudgetRepository
 import org.hnau.pinfin.model.utils.budget.storage.BudgetsStorage
 
-class ManageModel(
+class ManageModel internal constructor(
     scope: CoroutineScope,
     dependencies: Dependencies,
     skeleton: Skeleton,
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         val preferences: Preferences
 
@@ -139,29 +139,33 @@ class ManageModel(
     ) { scope, budgetIdWithRepositoryOrNull ->
         when (budgetIdWithRepositoryOrNull) {
             null -> State.createBudget(
-                scope = scope,
-                dependencies = dependenciesWithOpener.createBudget(),
-                skeleton = skeleton::create
-                    .toAccessor()
-                    .getOrInit { CreateBudgetModel.Skeleton() },
+                CreateBudgetModel(
+                    scope = scope,
+                    dependencies = dependenciesWithOpener.createBudget(),
+                    skeleton = skeleton::create
+                        .toAccessor()
+                        .getOrInit { CreateBudgetModel.Skeleton() },
+                ),
             )
 
             else -> {
                 val (budgetId, budgetRepository) = budgetIdWithRepositoryOrNull
                 State.budget(
-                    scope = scope,
-                    dependencies = dependenciesWithOpener.budget(
-                        id = budgetId,
-                        budgetRepository = budgetRepository,
+                    BudgetRootModel(
+                        scope = scope,
+                        dependencies = dependenciesWithOpener.budget(
+                            id = budgetId,
+                            budgetRepository = budgetRepository,
+                        ),
+                        skeleton = skeleton::budgetSkeleton
+                            .toAccessor()
+                            .filter { it.key == budgetId }
+                            .getOrInit {
+                                val skeleton = BudgetRootModel.Skeleton()
+                                KeyValue(budgetId, skeleton)
+                            }
+                            .value,
                     ),
-                    skeleton = skeleton::budgetSkeleton
-                        .toAccessor()
-                        .filter { it.key == budgetId }
-                        .getOrInit {
-                            val skeleton = BudgetRootModel.Skeleton()
-                            KeyValue(budgetId, skeleton)
-                        }
-                        .value,
                 )
             }
         }

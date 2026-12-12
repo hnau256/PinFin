@@ -22,7 +22,7 @@ import org.hnau.pinfin.model.transaction.edit.utils.EditNavigateContext
 import org.hnau.pinfin.model.transaction.edit.utils.SelectedPartDelegate
 import org.hnau.pinfin.model.utils.budget.state.AccountIdWithInfo
 
-class TransactionTransferEditModel(
+class TransactionTransferEditModel internal constructor(
     scope: CoroutineScope,
     dependencies: Dependencies,
     skeleton: Skeleton,
@@ -45,7 +45,7 @@ class TransactionTransferEditModel(
     }
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         fun accountChoose(): AccountChooseModel.Dependencies
 

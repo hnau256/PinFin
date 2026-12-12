@@ -36,7 +36,7 @@ import org.hnau.pinfin.projector.transaction.utils.PartDefaults
 import org.hnau.pinfin.projector.utils.Label
 import org.hnau.pinfin.projector.utils.LabelDefaults
 
-class CommentProjector(
+internal class CommentProjector(
     private val model: CommentModel,
     private val dependencies: Dependencies,
 ) {

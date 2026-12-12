@@ -43,12 +43,11 @@ import org.hnau.pinfin.projector.utils.EntityContent
 import org.hnau.pinfin.projector.utils.rememberEntityUiInfo
 
 @Composable
-fun Transaction<AccountIdWithInfo, CategoryIdWithInfo, FilteredRecord<CategoryIdWithInfo>>.Content(
+internal fun Transaction<AccountIdWithInfo, CategoryIdWithInfo, FilteredRecord<CategoryIdWithInfo>>.Content(
     dependencies: TransactionsProjector.Dependencies,
     currency: Currency,
     onClick: () -> Unit,
-) {
-    STable(
+) {    STable(
         orientation = Orientation.Horizontal,
         modifier = Modifier
             .fillMaxWidth()
@@ -66,7 +65,7 @@ fun Transaction<AccountIdWithInfo, CategoryIdWithInfo, FilteredRecord<CategoryId
 }
 
 @Composable
-fun Transaction<AccountIdWithInfo, CategoryIdWithInfo, FilteredRecord<CategoryIdWithInfo>>.CellContent(
+internal fun Transaction<AccountIdWithInfo, CategoryIdWithInfo, FilteredRecord<CategoryIdWithInfo>>.CellContent(
     modifier: Modifier = Modifier,
     shape: Shape,
     dependencies: TransactionsProjector.Dependencies,

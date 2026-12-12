@@ -9,16 +9,16 @@ import org.hnau.commons.kotlin.toAccessor
 
 class RootModel(
     scope: CoroutineScope,
-    private val dependencies: Dependencies,
+    inputs: RootModelDependenciesInputs,
     skeleton: Skeleton,
 ) {
 
-    @Pipe
-    interface Dependencies {
+    private val dependencies: Dependencies = inputs.toRootModelDependencies()
+
+    @Pipe(fromInputs = true)
+    internal interface Dependencies {
 
         fun loadBudgets(): LoadBudgetsModel.Dependencies
-
-        companion object
     }
 
     @Serializable

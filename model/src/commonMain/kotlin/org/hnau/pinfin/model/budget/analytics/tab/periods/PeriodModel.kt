@@ -28,7 +28,7 @@ import org.hnau.pinfin.model.utils.analytics.calcPeriod
  * см. docs/analytics-v2-plan.md, "2.6. Структура кода"). Расчёт делегирован чистой функции
  * [calcPeriod] - никакой собственной логики группировки/деления здесь больше нет.
  */
-class PeriodModel(
+class PeriodModel internal constructor(
     scope: CoroutineScope,
     private val dependencies: Dependencies,
     private val skeleton: Skeleton,
@@ -40,7 +40,7 @@ class PeriodModel(
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         val transactionsOpener: TransactionsOpener
 

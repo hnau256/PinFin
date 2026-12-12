@@ -7,7 +7,7 @@ import org.hnau.commons.gen.pipe.annotations.Pipe
 import org.hnau.pinfin.model.BudgetRootModel
 import org.hnau.pinfin.projector.budgetstack.BudgetStackProjector
 
-class BudgetRootProjector(
+internal class BudgetRootProjector(
     scope: CoroutineScope,
     dependencies: Dependencies,
     model: BudgetRootModel,

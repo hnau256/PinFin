@@ -35,7 +35,7 @@ import org.hnau.pinfin.projector.Localization
 import org.hnau.pinfin.projector.utils.AmountContent
 import org.hnau.pinfin.projector.utils.formatter.AmountFormatter
 
-class TransactionRecordEditProjector(
+internal class TransactionRecordEditProjector(
     scope: CoroutineScope,
     val model: TransactionRecordEditModel,
     private val dependencies: Dependencies,

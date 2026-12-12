@@ -21,7 +21,7 @@ import org.hnau.commons.kotlin.coroutines.instant
 import org.hnau.pinfin.model.budget.manage.BudgetManageRemoveModel
 import org.hnau.pinfin.projector.Localization
 
-class BudgetManageRemoveProjector(
+internal class BudgetManageRemoveProjector(
     scope: CoroutineScope,
     private val model: BudgetManageRemoveModel,
     dependencies: Dependencies,

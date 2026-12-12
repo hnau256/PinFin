@@ -29,7 +29,7 @@ import org.hnau.pinfin.model.utils.budget.repository.BudgetRepository
  * конфиг аналитики и выбранный период, переключает между просмотром ([PeriodsFlowModel]) и
  * экраном настроек ([AnalyticsConfigureModel] - пока заглушка, полноценный экран будет в фазе 3).
  */
-class PeriodsAnalyticsModel(
+class PeriodsAnalyticsModel internal constructor(
     scope: CoroutineScope,
     private val dependencies: Dependencies,
     private val skeleton: Skeleton,
@@ -77,7 +77,7 @@ class PeriodsAnalyticsModel(
     }
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         val budgetRepository: BudgetRepository
 
@@ -104,38 +104,42 @@ class PeriodsAnalyticsModel(
             state.fold(
                 ifConfigured = { configured ->
                     State.configured(
-                        scope = scope,
-                        skeleton = configured,
-                        dependencies = dependencies.configured(),
-                        configStateFlow = skeleton.config,
-                        selectedPeriodStart = skeleton.selectedPeriodStart,
-                        configure = {
-                            val (firstTransactionDate, lastTransactionDate) = transactionDateBounds()
-                            updateState(
-                                StateSkeleton.configure(
-                                    configure = AnalyticsConfigureModel.Skeleton.create(
-                                        initial = skeleton.config.value,
-                                        firstTransactionDate = firstTransactionDate,
-                                        lastTransactionDate = lastTransactionDate,
+                        PeriodsFlowModel(
+                            scope = scope,
+                            skeleton = configured,
+                            dependencies = dependencies.configured(),
+                            configStateFlow = skeleton.config,
+                            selectedPeriodStart = skeleton.selectedPeriodStart,
+                            configure = {
+                                val (firstTransactionDate, lastTransactionDate) = transactionDateBounds()
+                                updateState(
+                                    StateSkeleton.configure(
+                                        configure = AnalyticsConfigureModel.Skeleton.create(
+                                            initial = skeleton.config.value,
+                                            firstTransactionDate = firstTransactionDate,
+                                            lastTransactionDate = lastTransactionDate,
+                                        ),
                                     )
                                 )
-                            )
-                        },
+                            },
+                        ),
                     )
                 },
                 ifConfigure = { configure ->
                     val (firstTransactionDate, lastTransactionDate) = transactionDateBounds()
                     State.configure(
-                        scope = scope,
-                        dependencies = dependencies.configure(),
-                        skeleton = configure,
-                        firstTransactionDate = firstTransactionDate,
-                        lastTransactionDate = lastTransactionDate,
-                        onReady = { newConfig ->
-                            skeleton.config.value = newConfig
-                            switchToConfigured()
-                        },
-                        onCancel = ::switchToConfigured,
+                        AnalyticsConfigureModel(
+                            scope = scope,
+                            dependencies = dependencies.configure(),
+                            skeleton = configure,
+                            firstTransactionDate = firstTransactionDate,
+                            lastTransactionDate = lastTransactionDate,
+                            onReady = { newConfig ->
+                                skeleton.config.value = newConfig
+                                switchToConfigured()
+                            },
+                            onCancel = ::switchToConfigured,
+                        ),
                     )
                 },
             )

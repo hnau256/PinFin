@@ -34,7 +34,7 @@ import org.hnau.pinfin.model.utils.budget.repository.BudgetRepository
 import org.hnau.pinfin.model.utils.budget.state.AccountIdWithInfo
 import org.hnau.pinfin.model.utils.budget.state.AccountInfo
 
-class AccountChooseModel(
+class AccountChooseModel internal constructor(
     scope: CoroutineScope,
     private val dependencies: Dependencies,
     skeleton: Skeleton,
@@ -43,7 +43,7 @@ class AccountChooseModel(
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         val budgetRepository: BudgetRepository
     }

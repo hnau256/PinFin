@@ -32,7 +32,7 @@ import org.hnau.pinfin.model.transaction.utils.ChooseOrCreateModel
 import org.hnau.pinfin.model.utils.budget.state.AccountIdWithInfo
 import org.hnau.pinfin.model.utils.budget.state.CategoryIdWithInfo
 
-class EntryModel(
+class EntryModel internal constructor(
     private val scope: CoroutineScope,
     private val dependencies: Dependencies,
     private val skeleton: Skeleton,
@@ -82,7 +82,7 @@ class EntryModel(
     }
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         fun account(): AccountModel.Dependencies
 

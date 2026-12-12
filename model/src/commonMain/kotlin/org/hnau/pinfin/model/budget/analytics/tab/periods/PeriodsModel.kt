@@ -38,7 +38,7 @@ import org.hnau.pinfin.model.utils.budget.state.BudgetState
  * от данных бюджета), затем выбирает текущий период по [selectedPeriodStart] и предоставляет
  * навигацию "назад / вперёд".
  */
-class PeriodsModel(
+class PeriodsModel internal constructor(
     scope: CoroutineScope,
     private val dependencies: Dependencies,
     private val skeleton: Skeleton,
@@ -47,7 +47,7 @@ class PeriodsModel(
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         val budgetRepository: BudgetRepository
 

@@ -73,7 +73,7 @@ import org.hnau.pinfin.projector.utils.rememberEntityUiInfo
 import org.hnau.pinfin.projector.utils.formatter.AmountFormatter
 import org.hnau.pinfin.projector.utils.formatter.datetime.DateTimeFormatter
 
-class TransactionViewProjector(
+internal class TransactionViewProjector(
     scope: CoroutineScope,
     private val model: TransactionViewModel,
     private val dependencies: Dependencies,

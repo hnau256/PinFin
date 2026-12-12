@@ -49,7 +49,7 @@ import org.hnau.pinfin.projector.Localization
 import org.hnau.pinfin.projector.utils.Label
 import org.hnau.pinfin.projector.utils.formatter.datetime.DateTimeFormatter
 
-class FilterProjector(
+internal class FilterProjector(
     scope: CoroutineScope,
     private val model: FilterModel,
     private val dependencies: Dependencies,

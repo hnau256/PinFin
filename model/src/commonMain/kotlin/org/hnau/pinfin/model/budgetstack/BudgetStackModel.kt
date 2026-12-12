@@ -34,7 +34,7 @@ import org.hnau.pinfin.model.categorystack.CategoryStackModel
 import org.hnau.pinfin.model.transaction.edit.TransactionEditModel
 import org.hnau.pinfin.model.utils.budget.repository.BudgetRepository
 
-class BudgetStackModel(
+class BudgetStackModel internal constructor(
     private val scope: CoroutineScope,
     private val skeleton: Skeleton,
     private val dependencies: Dependencies,
@@ -47,7 +47,7 @@ class BudgetStackModel(
     )
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         fun account(): AccountStackModel.Dependencies
 
@@ -198,7 +198,7 @@ class BudgetStackModel(
                 ElementSkeleton.transactions(
                     transactions = TransactionsModel.Skeleton.create(
                         initialFilters = filters,
-                    )
+                    ),
                 )
             )
         }
@@ -223,75 +223,95 @@ class BudgetStackModel(
     ): BudgetStackElementModel = skeleton.fold(
         ifBudget = { budgetSkeleton ->
             Element.budget(
-                scope = modelScope,
-                skeleton = budgetSkeleton,
-                dependencies = dependenciesWithOpeners.budget(),
+                BudgetModel(
+                    scope = modelScope,
+                    skeleton = budgetSkeleton,
+                    dependencies = dependenciesWithOpeners.budget(),
+                ),
             )
         },
         ifTransactionEdit = { transactionEditSkeleton ->
             Element.transactionEdit(
-                scope = modelScope,
-                skeleton = transactionEditSkeleton,
-                dependencies = dependenciesWithOpeners.transactionEdit(),
-                onReady = { this@BudgetStackModel.skeleton.stack.tryDropLast() },
+                TransactionEditModel(
+                    scope = modelScope,
+                    skeleton = transactionEditSkeleton,
+                    dependencies = dependenciesWithOpeners.transactionEdit(),
+                    onReady = { this@BudgetStackModel.skeleton.stack.tryDropLast() },
+                ),
             )
         },
         ifTransactionView = { transactionViewSkeleton ->
             Element.transactionView(
-                scope = modelScope,
-                skeleton = transactionViewSkeleton,
-                dependencies = dependenciesWithOpeners.transactionView(),
-                onReady = { this@BudgetStackModel.skeleton.stack.tryDropLast() },
+                TransactionViewModel(
+                    scope = modelScope,
+                    skeleton = transactionViewSkeleton,
+                    dependencies = dependenciesWithOpeners.transactionView(),
+                    onReady = { this@BudgetStackModel.skeleton.stack.tryDropLast() },
+                ),
             )
         },
         ifTransactions = { transactionsSkeleton ->
             Element.transactions(
-                scope = modelScope,
-                skeleton = transactionsSkeleton,
-                dependencies = dependenciesWithOpeners.transactions(),
+                TransactionsModel(
+                    scope = modelScope,
+                    skeleton = transactionsSkeleton,
+                    dependencies = dependenciesWithOpeners.transactions(),
+                ),
             )
         },
         ifAccount = { accountSkeleton ->
             Element.account(
-                scope = modelScope,
-                skeleton = accountSkeleton,
-                dependencies = dependencies.account(),
-                onReady = { this@BudgetStackModel.skeleton.stack.tryDropLast() },
+                AccountStackModel(
+                    scope = modelScope,
+                    skeleton = accountSkeleton,
+                    dependencies = dependencies.account(),
+                    onReady = { this@BudgetStackModel.skeleton.stack.tryDropLast() },
+                ),
             )
         },
         ifCategories = {
             Element.categories(
-                scope = modelScope,
-                dependencies = dependenciesWithOpeners.categories(),
+                CategoriesModel(
+                    scope = modelScope,
+                    dependencies = dependenciesWithOpeners.categories(),
+                ),
             )
         },
         ifCategory = { categorySkeleton ->
             Element.category(
-                scope = modelScope,
-                skeleton = categorySkeleton,
-                dependencies = dependencies.category(),
-                onReady = { this@BudgetStackModel.skeleton.stack.tryDropLast() },
+                CategoryStackModel(
+                    scope = modelScope,
+                    skeleton = categorySkeleton,
+                    dependencies = dependencies.category(),
+                    onReady = { this@BudgetStackModel.skeleton.stack.tryDropLast() },
+                ),
             )
         },
         ifSettings = { settingsSkeleton ->
             Element.settings(
-                scope = scope,
-                skeleton = settingsSkeleton,
-                dependencies = dependencies.settings(),
-                close = { this@BudgetStackModel.skeleton.stack.tryDropLast() },
+                BudgetSettingsModel(
+                    scope = scope,
+                    skeleton = settingsSkeleton,
+                    dependencies = dependencies.settings(),
+                    close = { this@BudgetStackModel.skeleton.stack.tryDropLast() },
+                ),
             )
         },
         ifCreate = { createSkeleton ->
             Element.create(
-                scope = scope,
-                skeleton = createSkeleton,
-                dependencies = dependencies.create(),
+                CreateBudgetModel(
+                    scope = scope,
+                    skeleton = createSkeleton,
+                    dependencies = dependencies.create(),
+                ),
             )
         },
         ifSwitch = {
             Element.switch(
-                scope = scope,
-                dependencies = dependencies.switch(),
+                BudgetSwitchModel(
+                    scope = scope,
+                    dependencies = dependencies.switch(),
+                ),
             )
         }
     )

@@ -22,14 +22,14 @@ import org.hnau.pinfin.data.expression.AmountExpression
 import org.hnau.pinfin.data.expression.serialize
 import org.hnau.pinfin.model.utils.budget.repository.BudgetRepository
 
-class AmountModel(
+class AmountModel internal constructor(
     private val scope: CoroutineScope,
     private val skeleton: Skeleton,
     dependencies: Dependencies,
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         val budgetRepository: BudgetRepository
     }

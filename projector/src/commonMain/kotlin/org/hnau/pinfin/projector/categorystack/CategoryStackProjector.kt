@@ -14,7 +14,7 @@ import org.hnau.pinfin.model.categorystack.CategoryStackModel
 import org.hnau.pinfin.model.categorystack.fold
 import org.hnau.pinfin.projector.IconProjector
 
-class CategoryStackProjector(
+internal class CategoryStackProjector(
     private val scope: CoroutineScope,
     private val model: CategoryStackModel,
     private val dependencies: Dependencies,
@@ -61,15 +61,19 @@ class CategoryStackProjector(
                 model.fold(
                     ifInfo = { infoModel ->
                         PageProjector.info(
-                            scope = scope,
-                            model = infoModel,
-                            dependencies = dependencies.info(),
+                            CategoryProjector(
+                                scope = scope,
+                                model = infoModel,
+                                dependencies = dependencies.info(),
+                            ),
                         )
                     },
                     ifIcon = { iconModel ->
                         PageProjector.icon(
-                            model = iconModel,
-                            dependencies = dependencies.icon(),
+                            IconProjector(
+                                model = iconModel,
+                                dependencies = dependencies.icon(),
+                            ),
                         )
                     },
                 )

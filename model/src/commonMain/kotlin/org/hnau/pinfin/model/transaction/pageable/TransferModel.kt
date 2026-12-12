@@ -27,7 +27,7 @@ import org.hnau.pinfin.data.Transaction
 import org.hnau.pinfin.model.transaction.utils.ChooseOrCreateModel
 import org.hnau.pinfin.model.utils.budget.state.AccountIdWithInfo
 
-class TransferModel(
+class TransferModel internal constructor(
     private val scope: CoroutineScope,
     private val dependencies: Dependencies,
     private val skeleton: Skeleton,
@@ -87,7 +87,7 @@ class TransferModel(
     }
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         fun account(): AccountModel.Dependencies
 

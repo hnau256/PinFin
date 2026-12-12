@@ -19,7 +19,7 @@ import org.hnau.pinfin.projector.utils.EntityContent
 import org.hnau.pinfin.projector.utils.Label
 import org.hnau.pinfin.projector.utils.rememberEntityUiInfo
 
-class SelectAccountsProjector(
+internal class SelectAccountsProjector(
     private val model: SelectAccountsModel,
     private val dependencies: Dependencies,
 ) {

@@ -20,7 +20,7 @@ import org.hnau.pinfin.projector.utils.Label
  * `PeriodConfigModel`). Якорь показывается для любого пресета, кроме "Весь период" -
  * так решается проблема 1 из плана ("начало периода нельзя задать").
  */
-class PeriodConfigProjector(
+internal class PeriodConfigProjector(
     private val model: PeriodConfigModel,
     private val dependencies: Dependencies,
 ) {

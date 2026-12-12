@@ -9,7 +9,7 @@ import org.hnau.commons.app.projector.utils.Drawable
 import org.hnau.commons.app.projector.utils.TitleOrIcon
 import org.hnau.pinfin.model.transaction.TransactionModel
 
-class TopBarActionsProjector(
+internal class TopBarActionsProjector(
     private val model: TransactionModel,
 ) {
 

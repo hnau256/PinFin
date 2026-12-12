@@ -29,7 +29,7 @@ import org.hnau.pinfin.model.utils.budget.state.toConfig
 import org.hnau.upchain.sync.core.ServerHost
 import org.hnau.upchain.sync.http.HttpScheme
 
-class BudgetSettingsModel(
+class BudgetSettingsModel internal constructor(
     scope: CoroutineScope,
     skeleton: Skeleton,
     dependencies: Dependencies,
@@ -37,7 +37,7 @@ class BudgetSettingsModel(
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         val budgetRepository: BudgetRepository
     }

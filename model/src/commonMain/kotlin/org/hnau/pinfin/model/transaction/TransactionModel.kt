@@ -41,7 +41,7 @@ import org.hnau.pinfin.model.utils.budget.repository.BudgetRepository
 import org.hnau.pinfin.model.utils.budget.state.AccountIdWithInfo
 import org.hnau.pinfin.model.utils.budget.state.CategoryIdWithInfo
 
-class TransactionModel(
+class TransactionModel internal constructor(
     private val scope: CoroutineScope,
     dependencies: Dependencies,
     private val skeleton: Skeleton,
@@ -86,7 +86,7 @@ class TransactionModel(
     }
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         val budgetRepository: BudgetRepository
 

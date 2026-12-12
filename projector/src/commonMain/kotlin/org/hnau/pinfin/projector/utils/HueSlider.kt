@@ -13,6 +13,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -37,12 +38,16 @@ fun HueSlider(
 ) {
     var current by value.collectAsMutableAccessor()
     val brightness = MaterialTheme.themeBrightness
-    Slider(
+    val sliderState = rememberSliderState(
         value = current.degrees.toFloat(),
+        trackRange = 0f..359f,
+    )
+    sliderState.value = current.degrees.toFloat()
+    Slider(
+        state = sliderState,
         onValueChange = { newValue ->
             current = newValue.toInt().let(::Hue)
         },
-        valueRange = 0f..359f,
         modifier = modifier,
         colors = SliderDefaults.colors(
             activeTrackColor = Color.Transparent,

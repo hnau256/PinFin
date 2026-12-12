@@ -25,7 +25,7 @@ import org.hnau.pinfin.data.expression.serialize
 import org.hnau.pinfin.model.transaction.edit.utils.EditNavigateContext
 import org.hnau.pinfin.model.utils.budget.repository.BudgetRepository
 
-class AmountEditModel(
+class AmountEditModel internal constructor(
     scope: CoroutineScope,
     dependencies: Dependencies,
     private val skeleton: Skeleton,
@@ -33,7 +33,7 @@ class AmountEditModel(
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         val budgetRepository: BudgetRepository
     }

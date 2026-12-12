@@ -36,14 +36,14 @@ import org.hnau.pinfin.model.utils.budget.repository.demo.DemoBudget
 import org.hnau.pinfin.model.utils.budget.storage.BudgetsStorage
 import org.hnau.pinfin.model.utils.budget.storage.createNewBudgetIfNotExistsAndGet
 
-class CreateBudgetModel(
+class CreateBudgetModel internal constructor(
     private val scope: CoroutineScope,
     private val dependencies: Dependencies,
     private val skeleton: Skeleton,
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         val budgetsStorage: BudgetsStorage
 

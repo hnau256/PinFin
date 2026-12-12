@@ -22,7 +22,7 @@ import org.hnau.pinfin.model.budget.manage.BudgetManageShareModel
 import org.hnau.pinfin.model.budget.manage.fold
 import org.hnau.pinfin.projector.Localization
 
-class BudgetManageShareProjector(
+internal class BudgetManageShareProjector(
     private val model: BudgetManageShareModel,
     private val dependencies: Dependencies,
 ) {

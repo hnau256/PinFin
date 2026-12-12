@@ -29,7 +29,7 @@ import org.hnau.pinfin.projector.utils.formatter.datetime.DateTimeFormatter
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Instant
 
-class DateProjector(
+internal class DateProjector(
     private val model: DateModel,
     private val dependencies: Dependencies,
 ) {

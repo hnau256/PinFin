@@ -40,7 +40,7 @@ import org.hnau.pinfin.projector.budget.manage.BudgetManageProjector
 import org.hnau.pinfin.projector.budget.transactions.TransactionsProjector
 
 
-class BudgetProjector(
+internal class BudgetProjector(
     scope: CoroutineScope,
     private val model: BudgetModel,
     private val dependencies: Dependencies,
@@ -98,23 +98,29 @@ class BudgetProjector(
                 val projector = model.fold(
                     ifTransactions = { transactionsModel ->
                         PageProjector.transactions(
-                            scope = scope,
-                            model = transactionsModel,
-                            dependencies = dependencies.transactions(),
+                            TransactionsProjector(
+                                scope = scope,
+                                model = transactionsModel,
+                                dependencies = dependencies.transactions(),
+                            ),
                         )
                     },
                     ifAnalytics = { analyticsModel ->
                         PageProjector.analytics(
-                            scope = scope,
-                            model = analyticsModel,
-                            dependencies = dependencies.analytics(),
+                            AnalyticsProjector(
+                                scope = scope,
+                                model = analyticsModel,
+                                dependencies = dependencies.analytics(),
+                            ),
                         )
                     },
                     ifManage = { budgetModel ->
                         PageProjector.manage(
-                            scope = scope,
-                            model = budgetModel,
-                            dependencies = dependencies.manage(),
+                            BudgetManageProjector(
+                                scope = scope,
+                                model = budgetModel,
+                                dependencies = dependencies.manage(),
+                            ),
                         )
                     }
                 )

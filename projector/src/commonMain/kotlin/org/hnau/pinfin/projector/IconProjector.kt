@@ -66,7 +66,7 @@ import org.hnau.pinfin.model.utils.icons.title
 import org.hnau.pinfin.projector.utils.colors
 import org.hnau.pinfin.projector.utils.image
 
-class IconProjector(
+internal class IconProjector(
     private val model: IconModel,
     private val dependencies: Dependencies,
 ) {

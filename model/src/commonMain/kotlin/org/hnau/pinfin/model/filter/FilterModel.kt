@@ -27,14 +27,14 @@ import org.hnau.commons.kotlin.serialization.MutableStateFlowSerializer
 import org.hnau.pinfin.model.filter.pageable.SelectAccountsModel
 import org.hnau.pinfin.model.filter.pageable.SelectCategoriesModel
 
-class FilterModel(
+class FilterModel internal constructor(
     private val scope: CoroutineScope,
     dependencies: Dependencies,
     private val skeleton: Skeleton,
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         fun categories(): SelectCategoriesModel.Dependencies
 

@@ -17,14 +17,14 @@ import org.hnau.pinfin.model.budget.analytics.tab.AccountsModel
 import org.hnau.pinfin.model.budget.analytics.tab.AnalyticsTab
 import org.hnau.pinfin.model.budget.analytics.tab.periods.PeriodsAnalyticsModel
 
-class AnalyticsModel(
+class AnalyticsModel internal constructor(
     private val scope: CoroutineScope,
     private val dependencies: Dependencies,
     private val skeleton: Skeleton,
 ) {
 
     @Pipe
-    interface Dependencies {
+    internal interface Dependencies {
 
         fun accounts(): AccountsModel.Dependencies
 

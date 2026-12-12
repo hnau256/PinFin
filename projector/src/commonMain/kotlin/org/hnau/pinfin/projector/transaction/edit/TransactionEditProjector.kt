@@ -32,7 +32,7 @@ import org.hnau.pinfin.model.transaction.utils.RecordId
 import org.hnau.pinfin.projector.Localization
 import org.hnau.pinfin.projector.transaction.edit.utils.TransactionSection
 
-class TransactionEditProjector(
+internal class TransactionEditProjector(
     scope: CoroutineScope,
     private val model: TransactionEditModel,
     private val dependencies: Dependencies,
